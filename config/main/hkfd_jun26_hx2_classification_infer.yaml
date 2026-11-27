@@ -25,7 +25,10 @@ seed: null                           # irrelevant for a sequential test pass, bu
 dump_path: './outputs/'              # .npy outputs land here, inside the hydra run directory
 
 engine:
-  label_set: [22, 11, 13, 111]
+  # Class order of the trained classifier: it was trained with label_set [22, 11, 13, 111]
+  # under the former set() mapping, i.e. 11->0, 13->1, 22->2, 111->3. label_set is now read
+  # in list order, so it is written in that order to keep the checkpoint's class indices.
+  label_set: [11, 13, 22, 111]
 
 # ---------------------------------------------------------------- the tasks, in order
 tasks:

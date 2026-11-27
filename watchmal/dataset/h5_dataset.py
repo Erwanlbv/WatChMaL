@@ -107,15 +107,16 @@ class H5CommonDataset(Dataset, ABC):
     def map_labels(self, label_set):
         """
         Maps the labels of the dataset into a range of integers from 0 up to N-1, where N is the number of unique labels
-        in the provided label set.
+        in the provided label set. Each label is mapped to its position in `label_set`, duplicates dropped, so the
+        mapping follows the order written in the config (same convention as the graph `MapLabels` transform and
+        `MRSegDataset`), not the iteration order of a Python set.
 
         Parameters
         ----------
         label_set: sequence of labels
-            Set of all possible labels to map onto the range of integers from 0 to N-1, where N is the number of unique
-            labels.
+            Ordered sequence of all possible labels; the i-th distinct label is mapped to i.
         """
-        self.label_set = set(label_set)
+        self.label_set = tuple(dict.fromkeys(label_set))
         if self.initialized and self.targets:
             self.unmapped_labels = self.targets[self.target_key]
             labels = np.ndarray(self.unmapped_labels.shape, dtype=np.int64)

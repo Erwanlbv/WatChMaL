@@ -402,7 +402,7 @@ class WatChMaLClassification(ClassificationRun, WatChMaLOutput):
         self._val_log_accuracy = None
         try:
             conf = OmegaConf.load(self.directory + '/.hydra/config.yaml')
-            self.label_map = {l: i for i, l in enumerate(set(conf.engine.label_set))}
+            self.label_map = {l: i for i, l in enumerate(dict.fromkeys(conf.engine.label_set))}
         except OmegaConfBaseException:
             self.label_map = None
 

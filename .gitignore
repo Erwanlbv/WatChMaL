@@ -102,6 +102,10 @@ ENV/
 input/
 saved/
 datasets/
+sample/
+sample_1R/
+reco_sample/
+reco1R_sample/
 
 # testing
 testing/
@@ -138,3 +142,6 @@ __MACOSX/
 /watchmal/dataset/graph/h5dg_transformations.py
 # stray cluster-job output (nohup, slurm, etc.), never meant to be committed
 *.out
+
+# SLURM job logs written by launch_script/*.sh
+launch_script/logs/
